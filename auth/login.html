@@ -20,7 +20,7 @@
             <form id="loginForm" action="login.php" method="POST" novalidate>
                 <div class="form-group">
                     <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" placeholder="aishah@student.umpsa.edu.my">
+                    <input type="email" id="email" name="email" placeholder="name@student.umpsa.edu.my">
                 </div>
 
                 <div class="form-group">
@@ -54,7 +54,7 @@
             <form id="forgotForm" novalidate>
                 <div class="form-group">
                     <label for="resetEmail">Email *</label>
-                    <input type="email" id="resetEmail" name="email" placeholder="aishah@student.umpsa.edu.my">
+                    <input type="email" id="resetEmail" name="email" placeholder="name@student.umpsa.edu.my">
                 </div>
                 <div class="form-group">
                     <label for="newPassword">New Password *</label>
@@ -71,7 +71,6 @@
             </form>
         </div>
     </div>
-
     <script>
         const errBox = document.getElementById("loginError");
         if (new URLSearchParams(window.location.search).get("error") === "1") {
@@ -162,15 +161,16 @@
                 }
 
                 forgotOk.textContent = "Password updated! Redirecting to dashboard...";
-                forgotOk.style.display = "block";
-                window.location.href = "user-dashboard.html";
-            } catch (err) {
+            forgotOk.style.display = "block";
+            window.location.href = data.redirect || "../dashboard/user_dashboard.php";
+        } catch (err) {
                 forgotErr.textContent = "Unable to connect to server.";
                 forgotErr.style.display = "block";
                 resetSubmitBtn.disabled = false;
             }
         });
     </script>
+
     <script src="../layout.js"></script>
 </body>
 </html>

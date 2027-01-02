@@ -102,16 +102,10 @@ $_SESSION["matric_no"] = $matricNo ?? "";
 $_SESSION["email"] = $userEmail ?? $email;
 $_SESSION["role"] = $role ?? "student";
 
-$scriptDir = str_replace("\\", "/", dirname($_SERVER["SCRIPT_NAME"] ?? ""));
-$projectBase = preg_replace("#/auth$#", "", $scriptDir);
-$projectBase = rtrim($projectBase, "/");
-
 $roleNormalized = strtolower(trim((string)($role ?? "student")));
-$targetPath = ($roleNormalized === "admin")
-    ? "/dashboard/admin_dashboard.html"
-    : "/dashboard/user_dashboard.html";
-
-$redirect = ($projectBase !== "" ? $projectBase : "") . $targetPath;
+$redirect = ($roleNormalized === "admin")
+    ? "../dashboard/admin_dashboard.html"
+    : "../dashboard/user_dashboard.html";
 
 send_json(200, [
     "ok" => true,
